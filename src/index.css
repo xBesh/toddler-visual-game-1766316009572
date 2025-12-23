@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive, sans-serif;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+@layer utilities {
+  .no-tap-highlight {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+}
+
+/* Custom animations */
+@keyframes celebration {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-5deg); }
+  75% { transform: scale(1.1) rotate(5deg); }
+}
+
+.celebrate {
+  animation: celebration 0.5s ease-in-out;
+}
+
+/* Balloon specific styles */
+.balloon {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.balloon:hover {
+  transform: scale(1.1);
+}
+
+.balloon:active {
+  transform: scale(0.95);
+}
+
+/* Shape game styles */
+.shape-dragging {
+  opacity: 0.7;
+  cursor: grabbing;
+  z-index: 50;
+}
+
+.shape-target {
+  transition: all 0.3s ease;
+}
+
+.shape-target.matched {
+  background-color: rgba(107, 207, 127, 0.3);
+  border-color: #6BCF7F;
+}
+
+/* Sparkle effect */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.sparkle {
+  animation: sparkle 0.6s ease-out;
+}
